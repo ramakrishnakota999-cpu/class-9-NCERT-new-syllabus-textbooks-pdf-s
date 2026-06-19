@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Class 9 NCERT — New Syllabus Textbooks</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg:        #0f1117;
+    --surface:   #181c27;
+    --card:      #1e2336;
+    --border:    #2a3050;
+    --accent:    #5b7fff;
+    --accent2:   #a78bfa;
+    --gold:      #f6c347;
+    --text:      #e8ecf4;
+    --muted:     #8892ad;
+    --danger:    #f87171;
+    --success:   #34d399;
+    --radius:    14px;
+    --sidebar-w: 320px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ── TOP NAV ── */
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 32px;
+    height: 64px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Sora', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .logo-badge {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 20px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .nav-actions { display: flex; gap: 10px; }
+  .btn {
+    padding: 8px 18px;
+    border-radius: 8px;
+    border: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border);
+  }
+  .btn-ghost:hover { color: var(--text); border-color: var(--accent); }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #fff;
+  }
+  .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+  .btn-danger { background: var(--danger); color: #fff; }
+  .btn-danger:hover { opacity: 0.85; }
+  .btn-success { background: var(--success); color: #0a1a12; }
+  .btn-success:hover { opacity: 0.85; }
+
+  /* ── LAYOUT ── */
+  .layout {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+  }
+
+  /* ── SIDEBAR ── */
+  aside {
+    width: var(--sidebar-w);
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 64px;
+    height: calc(100vh - 64px);
+    overflow: hidden;
+  }
+  .sidebar-header {
+    padding: 20px 20px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .sidebar-title {
+    font-family: 'Sora', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .sidebar-sub {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .pdf-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .pdf-list::-webkit-scrollbar { width: 4px; }
+  .pdf-list::-webkit-scrollbar-track { background: transparent; }
+  .pdf-list::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+  .pdf-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.16s;
+    background: transparent;
+    text-align: left;
+    width: 100%;
+  }
+  .pdf-item:hover { background: var(--card); border-color: var(--border); }
+  .pdf-item.active { background: var(--card); border-color: var(--accent); }
+  .pdf-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+    background: linear-gradient(135deg, #2a3050, #1e2336);
+  }
+  .pdf-meta { flex: 1; min-width: 0; }
+  .pdf-name {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .pdf-size {
+    font-size: 0.7rem;
+    color: var(--muted);
+    margin-top: 1px;
+  }
+  .pdf-del {
+    color: var(--danger);
+    font-size: 0.75rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 3px 6px;
+    border-radius: 5px;
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+  .pdf-item:hover .pdf-del { opacity: 1; }
+
+  .empty-lib {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 40px 20px;
+    color: var(--muted);
+    font-size: 0.82rem;
+    text-align: center;
+  }
+  .empty-lib-icon { font-size: 2rem; opacity: 0.4; }
+
+  /* ── MAIN ── */
+  main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 64px 48px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(91,127,255,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    margin-bottom: 16px;
+    padding: 5px 12px;
+    background: rgba(246,195,71,0.1);
+    border: 1px solid rgba(246,195,71,0.25);
+    border-radius: 20px;
+  }
+  .hero h1 {
+    font-family: 'Sora', sans-serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.18;
+    margin-bottom: 16px;
+    max-width: 620px;
+  }
+  .hero h1 span {
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-sub {
+    color: var(--muted);
+    font-size: 1rem;
+    max-width: 500px;
+    line-height: 1.65;
+    margin-bottom: 32px;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .stat { display: flex; flex-direction: column; gap: 3px; }
+  .stat-num {
+    font-family: 'Sora', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .stat-lbl { font-size: 0.75rem; color: var(--muted); }
+
+  /* ── UPLOAD SECTION ── */
+  .upload-section {
+    padding: 0 48px 48px;
+    max-width: 720px;
+  }
+  .section-label {
+    font-family: 'Sora', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    margin-bottom: 14px;
+  }
+  .upload-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+  }
+  .upload-zone {
+    border: 2px dashed var(--border);
+    border-radius: 10px;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+    margin-bottom: 20px;
+    position: relative;
+  }
+  .upload-zone.drag-over {
+    border-color: var(--accent);
+    background: rgba(91,127,255,0.05);
+  }
+  .upload-zone input[type=file] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+  }
+  .upload-zone-icon { font-size: 2.2rem; opacity: 0.6; }
+  .upload-zone p { color: var(--muted); font-size: 0.88rem; }
+  .upload-zone strong { color: var(--text); }
+
+  .form-row { display: flex; gap: 12px; align-items: flex-end; }
+  .form-group { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+  label.input-label { font-size: 0.78rem; font-weight: 600; color: var(--muted); }
+  input.text-input {
+    padding: 10px 14px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.875rem;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  input.text-input:focus { border-color: var(--accent); }
+  input.text-input::placeholder { color: var(--muted); }
+
+  .file-preview {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.82rem;
+    color: var(--text);
+    margin-bottom: 16px;
+  }
+  .file-preview-name { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* ── AUTH OVERLAY ── */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(10,12,20,0.85);
+    backdrop-filter: blur(8px);
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .auth-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 40px 36px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.5);
+  }
+  .auth-card h2 {
+    font-family: 'Sora', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .auth-sub { color: var(--muted); font-size: 0.85rem; margin-bottom: 28px; }
+  .auth-form { display: flex; flex-direction: column; gap: 16px; }
+  .auth-switch {
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-top: 18px;
+  }
+  .auth-switch button {
+    background: none;
+    border: none;
+    color: var(--accent);
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.82rem;
+  }
+  .auth-switch button:hover { text-decoration: underline; }
+  .error-msg {
+    background: rgba(248,113,113,0.12);
+    border: 1px solid rgba(248,113,113,0.3);
+    color: var(--danger);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 0.8rem;
+  }
+  .success-msg {
+    background: rgba(52,211,153,0.1);
+    border: 1px solid rgba(52,211,153,0.3);
+    color: var(--success);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 0.8rem;
+  }
+
+  /* ── PDF VIEWER ── */
+  .viewer-section {
+    padding: 0 48px 48px;
+    flex: 1;
+  }
+  .viewer-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .viewer-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+    gap: 12px;
+  }
+  .viewer-name {
+    font-weight: 600;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 300px;
+  }
+  .viewer-frame {
+    width: 100%;
+    height: 75vh;
+    border: none;
+    background: #fff;
+  }
+  .viewer-placeholder {
+    height: 75vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    gap: 12px;
+    font-size: 0.9rem;
+  }
+  .viewer-placeholder-icon { font-size: 3rem; opacity: 0.3; }
+
+  /* ── SUBJECTS GRID ── */
+  .subjects-section { padding: 0 48px 48px; }
+  .subjects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 12px;
+  }
+  .subject-chip {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.16s;
+  }
+  .subject-chip:hover { border-color: var(--accent); background: var(--card); transform: translateY(-2px); }
+  .subject-emoji { font-size: 1.4rem; }
+  .subject-name { font-size: 0.78rem; font-weight: 600; color: var(--text); }
+  .subject-count { font-size: 0.7rem; color: var(--muted); }
+
+  /* ── TOAST ── */
+  .toast-wrap {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 999;
+  }
+  .toast {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 12px 18px;
+    font-size: 0.84rem;
+    font-weight: 500;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    animation: slideIn 0.25s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 300px;
+  }
+  .toast.t-success { border-color: var(--success); }
+  .toast.t-error { border-color: var(--danger); }
+  @keyframes slideIn {
+    from { transform: translateX(40px); opacity: 0; }
+    to   { transform: translateX(0);    opacity: 1; }
+  }
+
+  /* ── LOCKED BANNER ── */
+  .locked-banner {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 20px;
+    background: rgba(91,127,255,0.08);
+    border: 1px solid rgba(91,127,255,0.2);
+    border-radius: 10px;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+  .locked-banner strong { color: var(--text); }
+
+  .user-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px 5px 5px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .user-avatar {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  /* ── PROGRESS BAR ── */
+  .progress-bar-wrap {
+    background: var(--card);
+    border-radius: 4px;
+    height: 6px;
+    overflow: hidden;
+    margin-top: 12px;
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 4px;
+    width: 0%;
+    transition: width 0.3s;
+  }
+
+  @media (max-width: 768px) {
+    aside { display: none; }
+    .hero { padding: 32px 20px 24px; }
+    .upload-section, .viewer-section, .subjects-section { padding-left: 20px; padding-right: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <a class="logo" href="#">
+    📚 Class 9 NCERT
+    <span class="logo-badge">New Syllabus</span>
+  </a>
+  <div class="nav-actions" id="navActions">
+    <button class="btn btn-ghost" onclick="showAuth('login')">Login</button>
+    <button class="btn btn-primary" onclick="showAuth('register')">Register</button>
+  </div>
+</header>
+
+<!-- AUTH OVERLAY -->
+<div class="overlay" id="authOverlay" style="display:none">
+  <div class="auth-card">
+    <h2 id="authTitle">Create Account</h2>
+    <p class="auth-sub" id="authSub">Register to upload textbooks and resources.</p>
+    <div id="authMsg"></div>
+    <div class="auth-form" id="authForm">
+      <div class="form-group" id="nameField">
+        <label class="input-label">Full Name</label>
+        <input class="text-input" type="text" id="authName" placeholder="Your name" />
+      </div>
+      <div class="form-group">
+        <label class="input-label">Email</label>
+        <input class="text-input" type="email" id="authEmail" placeholder="you@example.com" />
+      </div>
+      <div class="form-group">
+        <label class="input-label">Password</label>
+        <input class="text-input" type="password" id="authPass" placeholder="Min. 6 characters" />
+      </div>
+      <button class="btn btn-primary" style="width:100%;padding:12px" onclick="submitAuth()">Create Account</button>
+    </div>
+    <div class="auth-switch">
+      Already have an account? <button onclick="switchAuth('login')">Login</button>
+    </div>
+    <div style="margin-top:10px;text-align:right">
+      <button class="btn btn-ghost" style="font-size:0.78rem;padding:5px 10px" onclick="closeAuth()">✕ Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- LAYOUT -->
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside>
+    <div class="sidebar-header">
+      <div class="sidebar-title">📂 PDF Library</div>
+      <div class="sidebar-sub" id="sidebarSub">0 books uploaded</div>
+    </div>
+    <div class="pdf-list" id="pdfList">
+      <div class="empty-lib">
+        <div class="empty-lib-icon">📄</div>
+        <span>No PDFs uploaded yet.<br/>Upload your first book above.</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-eyebrow">✦ 2024–25 Curriculum</div>
+      <h1>Class 9 NCERT<br/><span>New Syllabus</span> Textbooks</h1>
+      <p class="hero-sub">
+        A central library for all Class 9 NCERT new-syllabus PDFs. Upload, name, and access your textbooks anytime — all in one place.
+      </p>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-num" id="statBooks">0</span>
+          <span class="stat-lbl">Books Uploaded</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num" id="statUsers">1</span>
+          <span class="stat-lbl">Contributors</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">9</span>
+          <span class="stat-lbl">Core Subjects</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUBJECTS -->
+    <section class="subjects-section">
+      <div class="section-label">Subjects covered</div>
+      <div class="subjects-grid" id="subjectsGrid">
+        <div class="subject-chip" onclick="filterBySubject('Mathematics')">
+          <span class="subject-emoji">📐</span>
+          <span class="subject-name">Mathematics</span>
+          <span class="subject-count" id="cnt-Mathematics">0 PDFs</span>
+        </div>
+        <div class="subject-chip" onclick="filterBySubject('Science')">
+          <span class="subject-emoji">🔬</span>
+          <span class="subject-name">Science</span>
+          <span class="subject-count" id="cnt-Science">0 PDFs</span>
+        </div>
+        <div class="subject-chip" onclick="filterBySubject('English')">
+          <span class="subject-emoji">📖</span>
+          <span class="subject-name">English</span>
+          <span class="subject-count" id="cnt-English">0 PDFs</span>
+        </div>
+        <div class="subject-chip" onclick="filterBySubject('Hindi')">
+          <span class="subject-emoji">🅗</span>
+          <span class="subject-name">Hindi</span>
+          <span class="subject-count" id="cnt-Hindi">0 PDFs</span>
+        </div>
+        <div class="subject-chip" onclick="filterBySubject('Social Science')">
+          <span class="subject-emoji">🌍</span>
+          <span class="subject-name">Social Science</span>
+          <span class="subject-count" id="cnt-Social Science">0 PDFs</span>
+        </div>
+        <div class="subject-chip" onclick="filterBySubject('Sanskrit')">
+          <span class="subject-emoji">🕉️</span>
+          <span class="subject-name">Sanskrit</span>
+          <span class="subject-count" id="cnt-Sanskrit">0 PDFs</span>
+        </div>
+        <div class="subject-chip" onclick="filterBySubject('Computer')">
+          <span class="subject-emoji">💻</span>
+          <span class="subject-name">Computer</span>
+          <span class="subject-count" id="cnt-Computer">0 PDFs</span>
+        </div>
+        <div class="subject-chip" onclick="filterBySubject('Economics')">
+          <span class="subject-emoji">📊</span>
+          <span class="subject-name">Economics</span>
+          <span class="subject-count" id="cnt-Economics">0 PDFs</span>
+        </div>
+        <div class="subject-chip" onclick="filterBySubject('Other')">
+          <span class="subject-emoji">📋</span>
+          <span class="subject-name">Other</span>
+          <span class="subject-count" id="cnt-Other">0 PDFs</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- UPLOAD SECTION -->
+    <section class="upload-section">
+      <div class="section-label">Upload a textbook PDF</div>
+      <div class="upload-card">
+        <div id="lockedBanner" class="locked-banner" style="display:none">
+          🔒 <span><strong>Login required</strong> — Only registered users can upload PDFs.
+          <button class="btn btn-ghost" style="margin-left:10px;padding:4px 10px;font-size:0.78rem" onclick="showAuth('register')">Register Free</button></span>
+        </div>
+
+        <div id="uploadUI">
+          <div class="upload-zone" id="dropZone">
+            <input type="file" id="fileInput" accept=".pdf" onchange="onFileSelect(event)" />
+            <div class="upload-zone-icon">📄</div>
+            <p><strong>Drag & drop</strong> your PDF here<br/>or click to browse</p>
+            <p style="font-size:0.75rem;color:var(--muted)">PDF files only · Max 50 MB</p>
+          </div>
+
+          <div id="filePreview" style="display:none" class="file-preview">
+            <span>📄</span>
+            <span class="file-preview-name" id="filePreviewName"></span>
+            <button class="btn btn-ghost" style="padding:4px 8px;font-size:0.75rem" onclick="clearFile()">✕</button>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="input-label">Book / Chapter Name</label>
+              <input class="text-input" type="text" id="pdfName" placeholder="e.g. Maths Chapter 1 – Number Systems" />
+            </div>
+            <div class="form-group" style="max-width:160px">
+              <label class="input-label">Subject</label>
+              <select class="text-input" id="pdfSubject" style="cursor:pointer">
+                <option value="Mathematics">Mathematics</option>
+                <option value="Science">Science</option>
+                <option value="English">English</option>
+                <option value="Hindi">Hindi</option>
+                <option value="Social Science">Social Science</option>
+                <option value="Sanskrit">Sanskrit</option>
+                <option value="Computer">Computer</option>
+                <option value="Economics">Economics</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+          <div id="uploadProgress" style="display:none" class="progress-bar-wrap">
+            <div class="progress-bar" id="progressBar"></div>
+          </div>
+          <button class="btn btn-primary" style="margin-top:16px;padding:11px 28px" onclick="uploadPDF()">
+            ⬆ Upload PDF
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEWER SECTION -->
+    <section class="viewer-section">
+      <div class="section-label">Viewer</div>
+      <div class="viewer-card">
+        <div class="viewer-toolbar">
+          <span class="viewer-name" id="viewerName">No book selected</span>
+          <div style="display:flex;gap:8px">
+            <button class="btn btn-ghost" id="downloadBtn" style="display:none;padding:6px 14px;font-size:0.8rem" onclick="downloadCurrent()">⬇ Download</button>
+          </div>
+        </div>
+        <div id="viewerContent">
+          <div class="viewer-placeholder">
+            <div class="viewer-placeholder-icon">📚</div>
+            <span>Select a book from the sidebar to view it here.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script>
+// ── STATE ──
+let currentUser = null;
+let pdfs = JSON.parse(localStorage.getItem('ncert_pdfs') || '[]');
+let users = JSON.parse(localStorage.getItem('ncert_users') || '[]');
+let authMode = 'register';
+let selectedFile = null;
+let currentPDF = null;
+let activeFilter = null;
+
+// ── INIT ──
+function init() {
+  const saved = localStorage.getItem('ncert_session');
+  if (saved) {
+    currentUser = JSON.parse(saved);
+    updateNavForUser();
+  } else {
+    document.getElementById('lockedBanner').style.display = 'flex';
+    document.getElementById('dropZone').style.pointerEvents = 'none';
+    document.getElementById('dropZone').style.opacity = '0.4';
+    document.getElementById('pdfName').disabled = true;
+    document.getElementById('pdfSubject').disabled = true;
+  }
+  renderSidebar();
+  updateStats();
+}
+
+// ── AUTH ──
+function showAuth(mode) {
+  authMode = mode;
+  document.getElementById('authOverlay').style.display = 'flex';
+  document.getElementById('authMsg').innerHTML = '';
+  updateAuthUI();
+}
+function closeAuth() { document.getElementById('authOverlay').style.display = 'none'; }
+function updateAuthUI() {
+  const isRegister = authMode === 'register';
+  document.getElementById('authTitle').textContent = isRegister ? 'Create Account' : 'Welcome Back';
+  document.getElementById('authSub').textContent = isRegister
+    ? 'Register to upload textbooks and resources.'
+    : 'Login to access your uploads.';
+  document.getElementById('nameField').style.display = isRegister ? 'flex' : 'none';
+  document.querySelector('#authForm button').textContent = isRegister ? 'Create Account' : 'Login';
+  const sw = document.querySelector('.auth-switch');
+  sw.innerHTML = isRegister
+    ? `Already have an account? <button onclick="switchAuth('login')">Login</button>`
+    : `Don't have an account? <button onclick="switchAuth('register')">Register</button>`;
+}
+function switchAuth(mode) {
+  authMode = mode;
+  document.getElementById('authMsg').innerHTML = '';
+  updateAuthUI();
+}
+function submitAuth() {
+  const email = document.getElementById('authEmail').value.trim();
+  const pass = document.getElementById('authPass').value;
+  const name = document.getElementById('authName').value.trim();
+  document.getElementById('authMsg').innerHTML = '';
+
+  if (!email || !pass) {
+    showAuthMsg('Please fill all fields.', 'error'); return;
+  }
+  if (pass.length < 6) {
+    showAuthMsg('Password must be at least 6 characters.', 'error'); return;
+  }
+
+  if (authMode === 'register') {
+    if (users.find(u => u.email === email)) {
+      showAuthMsg('Email already registered. Please login.', 'error'); return;
+    }
+    const user = { id: Date.now(), name: name || email.split('@')[0], email, pass };
+    users.push(user);
+    localStorage.setItem('ncert_users', JSON.stringify(users));
+    loginUser(user);
+  } else {
+    const user = users.find(u => u.email === email && u.pass === pass);
+    if (!user) { showAuthMsg('Invalid email or password.', 'error'); return; }
+    loginUser(user);
+  }
+}
+function loginUser(user) {
+  currentUser = user;
+  localStorage.setItem('ncert_session', JSON.stringify(user));
+  closeAuth();
+  updateNavForUser();
+  showToast('✅ Welcome, ' + user.name + '!', 'success');
+  enableUpload();
+}
+function logout() {
+  currentUser = null;
+  localStorage.removeItem('ncert_session');
+  document.getElementById('navActions').innerHTML = `
+    <button class="btn btn-ghost" onclick="showAuth('login')">Login</button>
+    <button class="btn btn-primary" onclick="showAuth('register')">Register</button>
+  `;
+  document.getElementById('lockedBanner').style.display = 'flex';
+  document.getElementById('dropZone').style.pointerEvents = 'none';
+  document.getElementById('dropZone').style.opacity = '0.4';
+  document.getElementById('pdfName').disabled = true;
+  document.getElementById('pdfSubject').disabled = true;
+  showToast('👋 Logged out.', 'success');
+}
+function updateNavForUser() {
+  const initials = currentUser.name.split(' ').map(w => w[0]).join('').toUpperCase().slice(0,2);
+  document.getElementById('navActions').innerHTML = `
+    <div class="user-pill">
+      <div class="user-avatar">${initials}</div>
+      ${currentUser.name}
+    </div>
+    <button class="btn btn-ghost" onclick="logout()">Logout</button>
+  `;
+}
+function enableUpload() {
+  document.getElementById('lockedBanner').style.display = 'none';
+  document.getElementById('dropZone').style.pointerEvents = 'auto';
+  document.getElementById('dropZone').style.opacity = '1';
+  document.getElementById('pdfName').disabled = false;
+  document.getElementById('pdfSubject').disabled = false;
+}
+function showAuthMsg(msg, type) {
+  document.getElementById('authMsg').innerHTML =
+    `<div class="${type === 'error' ? 'error-msg' : 'success-msg'}" style="margin-bottom:14px">${msg}</div>`;
+}
+
+// ── DRAG & DROP ──
+const dropZone = document.getElementById('dropZone');
+dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('drag-over'); });
+dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
+dropZone.addEventListener('drop', e => {
+  e.preventDefault();
+  dropZone.classList.remove('drag-over');
+  if (!currentUser) return;
+  const file = e.dataTransfer.files[0];
+  if (file && file.type === 'application/pdf') setFile(file);
+  else showToast('❌ Please drop a PDF file.', 'error');
+});
+
+function onFileSelect(e) {
+  if (!currentUser) return;
+  const file = e.target.files[0];
+  if (file) setFile(file);
+}
+function setFile(file) {
+  selectedFile = file;
+  document.getElementById('filePreview').style.display = 'flex';
+  document.getElementById('filePreviewName').textContent = file.name + ' (' + formatSize(file.size) + ')';
+  document.getElementById('dropZone').style.display = 'none';
+  if (!document.getElementById('pdfName').value) {
+    document.getElementById('pdfName').value = file.name.replace(/\.pdf$/i, '');
+  }
+}
+function clearFile() {
+  selectedFile = null;
+  document.getElementById('filePreview').style.display = 'none';
+  document.getElementById('dropZone').style.display = 'flex';
+  document.getElementById('fileInput').value = '';
+}
+
+// ── UPLOAD ──
+function uploadPDF() {
+  if (!currentUser) { showAuth('register'); return; }
+  if (!selectedFile) { showToast('⚠️ Please select a PDF first.', 'error'); return; }
+  const name = document.getElementById('pdfName').value.trim();
+  if (!name) { showToast('⚠️ Please enter a name for the book.', 'error'); return; }
+  if (selectedFile.size > 52428800) { showToast('❌ File too large (max 50 MB).', 'error'); return; }
+
+  // Simulate progress
+  document.getElementById('uploadProgress').style.display = 'block';
+  let prog = 0;
+  const bar = document.getElementById('progressBar');
+  const iv = setInterval(() => {
+    prog = Math.min(prog + Math.random() * 15, 95);
+    bar.style.width = prog + '%';
+  }, 120);
+
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    clearInterval(iv);
+    bar.style.width = '100%';
+    setTimeout(() => {
+      const pdf = {
+        id: Date.now(),
+        name,
+        subject: document.getElementById('pdfSubject').value,
+        size: selectedFile.size,
+        uploadedBy: currentUser.name,
+        uploadedAt: new Date().toLocaleDateString(),
+        data: e.target.result
+      };
+      pdfs.unshift(pdf);
+      try { localStorage.setItem('ncert_pdfs', JSON.stringify(pdfs)); } catch(e) {
+        showToast('⚠️ Storage full — PDF not saved permanently.', 'error');
+        pdfs.shift();
+        document.getElementById('uploadProgress').style.display = 'none';
+        return;
+      }
+      clearFile();
+      document.getElementById('pdfName').value = '';
+      document.getElementById('uploadProgress').style.display = 'none';
+      bar.style.width = '0%';
+      renderSidebar();
+      updateStats();
+      showToast('✅ "' + name + '" uploaded successfully!', 'success');
+      openPDF(pdf);
+    }, 300);
+  };
+  reader.readAsDataURL(selectedFile);
+}
+
+// ── SIDEBAR ──
+function renderSidebar(filter) {
+  const list = document.getElementById('pdfList');
+  const filtered = filter ? pdfs.filter(p => p.subject === filter) : pdfs;
+  document.getElementById('sidebarSub').textContent = pdfs.length + ' book' + (pdfs.length !== 1 ? 's' : '') + ' uploaded';
+
+  if (filtered.length === 0) {
+    list.innerHTML = `<div class="empty-lib"><div class="empty-lib-icon">📄</div><span>${filter ? 'No PDFs in this subject.' : 'No PDFs uploaded yet.<br/>Upload your first book above.'}</span></div>`;
+    return;
+  }
+  list.innerHTML = filtered.map(p => `
+    <button class="pdf-item ${currentPDF && currentPDF.id === p.id ? 'active' : ''}" onclick="openPDF(${JSON.stringify(p).replace(/"/g,'&quot;')})">
+      <div class="pdf-icon">${subjectEmoji(p.subject)}</div>
+      <div class="pdf-meta">
+        <div class="pdf-name">${p.name}</div>
+        <div class="pdf-size">${p.subject} · ${formatSize(p.size)}</div>
+      </div>
+      ${currentUser ? `<button class="pdf-del" onclick="event.stopPropagation();deletePDF(${p.id})">🗑</button>` : ''}
+    </button>
+  `).join('');
+  updateSubjectCounts();
+}
+
+function filterBySubject(subj) {
+  if (activeFilter === subj) {
+    activeFilter = null;
+    renderSidebar();
+  } else {
+    activeFilter = subj;
+    renderSidebar(subj);
+  }
+}
+
+function deletePDF(id) {
+  if (!currentUser) return;
+  const idx = pdfs.findIndex(p => p.id === id);
+  if (idx === -1) return;
+  if (currentPDF && currentPDF.id === id) {
+    currentPDF = null;
+    document.getElementById('viewerContent').innerHTML = `<div class="viewer-placeholder"><div class="viewer-placeholder-icon">📚</div><span>Select a book from the sidebar to view it here.</span></div>`;
+    document.getElementById('viewerName').textContent = 'No book selected';
+    document.getElementById('downloadBtn').style.display = 'none';
+  }
+  pdfs.splice(idx, 1);
+  localStorage.setItem('ncert_pdfs', JSON.stringify(pdfs));
+  renderSidebar(activeFilter);
+  updateStats();
+  showToast('🗑 PDF removed.', 'success');
+}
+
+// ── VIEWER ──
+function openPDF(pdf) {
+  if (typeof pdf === 'string') pdf = JSON.parse(pdf);
+  // Find full data from pdfs array
+  const full = pdfs.find(p => p.id === pdf.id) || pdf;
+  currentPDF = full;
+  document.getElementById('viewerName').textContent = full.name;
+  document.getElementById('downloadBtn').style.display = 'inline-block';
+  document.getElementById('viewerContent').innerHTML =
+    `<iframe class="viewer-frame" src="${full.data}" title="${full.name}"></iframe>`;
+  renderSidebar(activeFilter);
+  document.querySelector('.viewer-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function downloadCurrent() {
+  if (!currentPDF) return;
+  const a = document.createElement('a');
+  a.href = currentPDF.data;
+  a.download = currentPDF.name + '.pdf';
+  a.click();
+}
+
+// ── STATS ──
+function updateStats() {
+  document.getElementById('statBooks').textContent = pdfs.length;
+  updateSubjectCounts();
+}
+function updateSubjectCounts() {
+  const subjects = ['Mathematics','Science','English','Hindi','Social Science','Sanskrit','Computer','Economics','Other'];
+  subjects.forEach(s => {
+    const el = document.getElementById('cnt-' + s);
+    if (el) {
+      const cnt = pdfs.filter(p => p.subject === s).length;
+      el.textContent = cnt + ' PDF' + (cnt !== 1 ? 's' : '');
+    }
+  });
+}
+
+// ── HELPERS ──
+function formatSize(bytes) {
+  if (bytes < 1024) return bytes + ' B';
+  if (bytes < 1048576) return (bytes/1024).toFixed(1) + ' KB';
+  return (bytes/1048576).toFixed(1) + ' MB';
+}
+function subjectEmoji(s) {
+  const map = { Mathematics:'📐', Science:'🔬', English:'📖', Hindi:'🅗', 'Social Science':'🌍', Sanskrit:'🕉️', Computer:'💻', Economics:'📊', Other:'📋' };
+  return map[s] || '📄';
+}
+function showToast(msg, type) {
+  const wrap = document.getElementById('toastWrap');
+  const t = document.createElement('div');
+  t.className = 'toast t-' + type;
+  t.textContent = msg;
+  wrap.appendChild(t);
+  setTimeout(() => t.remove(), 3500);
+}
+
+init();
+</script>
+</body>
+</html>
